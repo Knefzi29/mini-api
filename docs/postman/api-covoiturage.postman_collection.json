@@ -1,0 +1,123 @@
+{
+  "info": {
+    "name": "mini-api (API Covoiturage)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:8000" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Login",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const json = pm.response.json();",
+              "if (json.token) { pm.collectionVariables.set('token', json.token); }"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"koussay@example.com\",\n  \"password\": \"password\",\n  \"device_name\": \"postman\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{base_url}}/api/login"
+      }
+    },
+    {
+      "name": "2. Logout",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": "{{base_url}}/api/logout"
+      }
+    },
+    {
+      "name": "3. Liste des villes",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": "{{base_url}}/api/villes"
+      }
+    },
+    {
+      "name": "4. Liste des préférences",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": "{{base_url}}/api/preferences"
+      }
+    },
+    {
+      "name": "5. Liste des trajets (filtrée)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": "{{base_url}}/api/trajets?ville=tunis&preference=non-fumeur"
+      }
+    },
+    {
+      "name": "6. Détail d'un trajet",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": "{{base_url}}/api/trajets/1"
+      }
+    },
+    {
+      "name": "7. Créer un trajet",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"ville_id\": 1,\n  \"titre\": \"Tunis -> Sidi Bouzid\",\n  \"description\": \"Départ matinal confortable\",\n  \"point_rdv\": \"Station Bab Alioua\",\n  \"prix_place\": 18.5,\n  \"places_disponibles\": 3,\n  \"date_depart\": \"2026-12-20 08:00:00\",\n  \"preferences\": [1, 2]\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{base_url}}/api/trajets"
+      }
+    },
+    {
+      "name": "8. Modifier un trajet",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"prix_place\": 20.0,\n  \"places_disponibles\": 2\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{base_url}}/api/trajets/1"
+      }
+    },
+    {
+      "name": "9. Supprimer un trajet",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": "{{base_url}}/api/trajets/1"
+      }
+    }
+  ]
+}
